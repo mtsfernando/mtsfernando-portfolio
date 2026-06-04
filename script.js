@@ -1,27 +1,53 @@
-// Cheeky console message
-console.log(
-  "%c🏌️ Welcome to MTS Fernando's Clubhouse of Code!",
-  "color: #10b981; font-size: 18px; font-weight: bold;"
-);
-console.log(
-  "%cDebugging is like trying to find a golf ball in the rough. Keep hacking!",
-  "color: #cbd5e1; font-size: 14px; font-style: italic;"
-);
+// Theme toggle logic
+const themeToggleBtn = document.getElementById('theme-toggle');
+const currentTheme = localStorage.getItem('theme') || 'dark';
 
-// Add scroll animation reveal
-const cards = document.querySelectorAll('.glass-card');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = 1;
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
+if (currentTheme === 'light') {
+  document.documentElement.setAttribute('data-theme', 'light');
+}
 
-cards.forEach(card => {
-  card.style.opacity = 0;
-  card.style.transform = 'translateY(20px)';
-  card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
-  observer.observe(card);
+themeToggleBtn.addEventListener('click', () => {
+  const theme = document.documentElement.getAttribute('data-theme');
+  if (theme === 'light') {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+  }
+});
+
+// Typing text animation
+const words = ['golfer', 'semi-professional racing driver', 'meme lord', 'software dev'];
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typedTextSpan = document.getElementById('typed-text');
+
+function type() {
+  const currentWord = words[wordIndex];
+  if (isDeleting) {
+    typedTextSpan.textContent = currentWord.substring(0, charIndex - 1);
+    charIndex--;
+  } else {
+    typedTextSpan.textContent = currentWord.substring(0, charIndex + 1);
+    charIndex++;
+  }
+
+  let typeSpeed = isDeleting ? 40 : 80;
+
+  if (!isDeleting && charIndex === currentWord.length) {
+    typeSpeed = 1500; // pause at end
+    isDeleting = true;
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    typeSpeed = 400; // pause before next word
+  }
+
+  setTimeout(type, typeSpeed);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(type, 1000);
 });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MTS Fernando | Software Developer</title>
+  <title>MTS | Software Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -12,11 +12,12 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="#" class="logo">MTSF<span>.</span></a>
-      <div class="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="/blackbird" class="btn-blackbird">Horseless Blackbird 🏌️</a>
+      <a href="#" class="logo">MTS<span>.</span></a>
+      <div class="nav-right">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon">🌓</span>
+        </button>
+        <a href="/blackbird/" class="btn-blackbird">Horseless Blackbird 🏌️</a>
       </div>
     </div>
   </nav>
@@ -25,70 +26,18 @@
     <div class="hero-glow"></div>
     <div class="hero-container">
       <p class="hero-subtitle">Hello World, I'm</p>
-      <h1 class="hero-title text-gradient">MTS Fernando</h1>
-      <h2 class="hero-tagline">I turn caffeine into clean code & bugs into features.</h2>
+      <h1 class="hero-title text-gradient">MTS</h1>
+      <h2 class="hero-tagline">
+        I am a <span id="typed-text"></span><span class="cursor">|</span>
+      </h2>
       <p class="hero-description">
-        A cheeky software developer passionate about building premium, state-of-the-art web applications, analyzing golf swings, and avoiding git merge conflicts.
+        Building premium web applications, hitting standard golf shots, and engineering clean solutions.
       </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">View My Work</a>
-        <a href="/blackbird" class="btn-secondary">Check Out Blackbird 🏌️</a>
-      </div>
     </div>
   </header>
 
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">The Developer Behind The Screen</h2>
-      <div class="grid-2">
-        <div class="about-card glass-card">
-          <h3>Who am I?</h3>
-          <p>
-            I'm MTS Fernando, a full-stack developer who enjoys crafting interfaces that look incredibly premium and backend architectures that don't fall over. I specialize in modern web ecosystems, Python microservices, and Docker setups.
-          </p>
-          <p style="margin-top: 1rem;">
-            When I'm not typing furiously on my mechanical keyboard, you can probably find me on the golf course trying to lower my handicap (currently classified as "work in progress").
-          </p>
-        </div>
-        <div class="about-card glass-card tech-stack">
-          <h3>Tech Tools of Choice</h3>
-          <div class="tech-tags">
-            <span>JavaScript (ES6+)</span>
-            <span>React / Vite</span>
-            <span>FastAPI / Python</span>
-            <span>PostgreSQL</span>
-            <span>Docker & Compose</span>
-            <span>Nginx</span>
-            <span>Git / Github</span>
-            <span>Golf Scrapers 🏌️</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="section projects-section">
-    <div class="container">
-      <h2 class="section-title">Featured Project</h2>
-      <div class="project-grid">
-        <div class="project-card glass-card">
-          <div class="project-header">
-            <span class="project-tag">Golf Analytics</span>
-            <h3>Horseless Blackbird</h3>
-          </div>
-          <p>
-            A premium golf analytics dashboard that scrapes player data, tracks scores, putts, greens in regulation (GIR), and displays competitive leaderboards for the clubhouse.
-          </p>
-          <div class="project-footer">
-            <a href="/blackbird" class="btn-project">Launch App 🚀</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer class="footer">
-    <p>&copy; 2026 MTS Fernando. Built with code, coffee, and slightly above-par golf skills.</p>
+    <p>&copy; 2026 MTS. Minimalist & Cheeky.</p>
   </footer>
 
   <script src="/script.js" type="module"></script>
