@@ -35,4 +35,5 @@
 - `npm run dev` — Local Vite dev server (`http://localhost:5176`).
 - `npm run build` — Build Cloudflare Worker bundle via `cf build`.
 - `npm run deploy` — Deploy to Cloudflare via `cf deploy`.
-- **macOS CA Note:** If `cf` or `gh` hits TLS certificate verification errors in a shell where `SSL_CERT_FILE=/etc/ssl/cert.pem` is set, prefix with `env -u SSL_CERT_FILE`.
+- **Deployment Details:** See [DEPLOYMENT.md](./DEPLOYMENT.md) for Cloudflare Account ID, Zone ID, DNS cutover log, `cf auth login` minimal-scopes command, and live verification details.
+- **Live Status (`2026-12-06`):** Deployed and verified over HTTPS on `https://mtsfernando.com/` and `https://www.mtsfernando.com/` (Worker `mtsfernando-portfolio`, Version `3bf09943-283a-4909-bfbc-5f5a4bc75901`).
