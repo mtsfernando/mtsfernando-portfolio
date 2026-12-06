@@ -1,53 +1,139 @@
-// Theme toggle logic
-const themeToggleBtn = document.getElementById('theme-toggle');
-const currentTheme = localStorage.getItem('theme') || 'dark';
+const ROLES = {
+  dev: {
+    headline: "I am a software dev.",
+    detail:
+      "Shipping dependable web apps, automation bots, and tidy codebases that stay fast without babysitting.",
+  },
+  golfer: {
+    headline: "I am a golfer.",
+    detail:
+      "Hitting standard golf shots, chasing fairways on weekends, and writing bots to settle group scorecards.",
+  },
+  racing: {
+    headline: "I am a semi-professional racing driver.",
+    detail:
+      "Chasing clean apexes, shaving tenths off lap times, and treating corner exits as a serious engineering problem.",
+  },
+  memes: {
+    headline: "I am a meme lord.",
+    detail:
+      "Curating high-craft internet humour and keeping every project minimalist, useful, and slightly cheeky.",
+  },
+};
 
-if (currentTheme === 'light') {
-  document.documentElement.setAttribute('data-theme', 'light');
+const ROLE_ORDER = ["dev", "golfer", "racing", "memes"];
+
+function setupThemeToggle() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const themeLabel = document.getElementById("theme-label");
+  if (!toggleBtn || !themeLabel) return;
+
+  function syncThemeUI(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = theme;
+    themeLabel.textContent = isDark ? "Light" : "Dark";
+    toggleBtn.setAttribute("aria-pressed", String(isDark));
+    toggleBtn.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+
+  const initial = document.documentElement.dataset.theme || "light";
+  syncThemeUI(initial);
+
+  toggleBtn.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("mts-theme", next);
+    } catch {
+      // Ignore storage failures in private browsing
+    }
+    syncThemeUI(next);
+  });
 }
 
-themeToggleBtn.addEventListener('click', () => {
-  const theme = document.documentElement.getAttribute('data-theme');
-  if (theme === 'light') {
-    document.documentElement.removeAttribute('data-theme');
-    localStorage.setItem('theme', 'dark');
-  } else {
-    document.documentElement.setAttribute('data-theme', 'light');
-    localStorage.setItem('theme', 'light');
-  }
-});
+function setupRoleDeck() {
+  const tabs = Array.from(document.querySelectorAll(".role-tab"));
+  const panel = document.getElementById("role-panel");
+  const headline = document.getElementById("role-headline");
+  const detail = document.getElementById("role-detail");
+  const deck = document.querySelector(".role-deck");
 
-// Typing text animation
-const words = ['golfer', 'semi-professional racing driver', 'meme lord', 'software dev'];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typedTextSpan = document.getElementById('typed-text');
+  if (!tabs.length || !panel || !headline || !detail) return;
 
-function type() {
-  const currentWord = words[wordIndex];
-  if (isDeleting) {
-    typedTextSpan.textContent = currentWord.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    typedTextSpan.textContent = currentWord.substring(0, charIndex + 1);
-    charIndex++;
-  }
+  let activeIndex = 0;
+  let userInteracted = false;
+  let paused = false;
+  let timerId = null;
 
-  let typeSpeed = isDeleting ? 40 : 80;
+  function selectRole(roleKey, moveFocus = false) {
+    const data = ROLES[roleKey];
+    if (!data) return;
 
-  if (!isDeleting && charIndex === currentWord.length) {
-    typeSpeed = 1500; // pause at end
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    wordIndex = (wordIndex + 1) % words.length;
-    typeSpeed = 400; // pause before next word
+    activeIndex = ROLE_ORDER.indexOf(roleKey);
+
+    for (const tab of tabs) {
+      const isSelected = tab.dataset.role === roleKey;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      if (isSelected) {
+        panel.setAttribute("aria-labelledby", tab.id);
+        if (moveFocus) tab.focus();
+      }
+    }
+
+    headline.textContent = data.headline;
+    detail.textContent = data.detail;
   }
 
-  setTimeout(type, typeSpeed);
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      userInteracted = true;
+      if (timerId) clearInterval(timerId);
+      selectRole(tab.dataset.role);
+    });
+
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      userInteracted = true;
+      if (timerId) clearInterval(timerId);
+      const delta = event.key === "ArrowRight" ? 1 : -1;
+      const nextIndex = (activeIndex + delta + ROLE_ORDER.length) % ROLE_ORDER.length;
+      selectRole(ROLE_ORDER[nextIndex], true);
+    });
+  }
+
+  if (deck) {
+    deck.addEventListener("mouseenter", () => {
+      paused = true;
+    });
+    deck.addEventListener("mouseleave", () => {
+      paused = false;
+    });
+    deck.addEventListener("focusin", () => {
+      paused = true;
+    });
+    deck.addEventListener("focusout", () => {
+      paused = false;
+    });
+  }
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  selectRole("dev");
+
+  if (!prefersReducedMotion) {
+    timerId = window.setInterval(() => {
+      if (userInteracted || paused) return;
+      const nextIndex = (activeIndex + 1) % ROLE_ORDER.length;
+      selectRole(ROLE_ORDER[nextIndex]);
+    }, 3600);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(type, 1000);
+  setupThemeToggle();
+  setupRoleDeck();
 });
