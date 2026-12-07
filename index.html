@@ -104,6 +104,34 @@
       </div>
     </header>
 
+    <section class="ticker-bar" aria-label="Top 20 highest volume stocks">
+      <div class="shell ticker-bar__inner">
+        <div class="ticker-toggle" role="group" aria-label="Select stock exchange">
+          <button
+            type="button"
+            class="ticker-toggle__btn"
+            data-exchange="nyse"
+            aria-pressed="true"
+          >
+            NYSE
+          </button>
+          <button
+            type="button"
+            class="ticker-toggle__btn"
+            data-exchange="asx"
+            aria-pressed="false"
+          >
+            ASX
+          </button>
+        </div>
+        <div class="ticker-viewport" id="ticker-viewport">
+          <div class="ticker-track" id="ticker-track" aria-live="off">
+            <span class="ticker-status">Loading NYSE top volume…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <main id="main-content" class="shell layout">
       <aside class="identity-rail" aria-labelledby="hero-title">
         <div class="identity-rail__sticky">
