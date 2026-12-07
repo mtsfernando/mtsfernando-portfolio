@@ -13,6 +13,8 @@
   --accent-hover: #1e40af;
   --accent-soft: rgba(29, 78, 216, 0.1);
   --signal: #d6402b;
+  --gain: #15803d;
+  --loss: #b91c1c;
   --rule: rgba(15, 23, 42, 0.12);
   --rule-strong: rgba(15, 23, 42, 0.24);
 
@@ -35,6 +37,8 @@
   --accent-hover: #93c5fd;
   --accent-soft: rgba(96, 165, 250, 0.14);
   --signal: #f97316;
+  --gain: #4ade80;
+  --loss: #f87171;
   --rule: rgba(241, 245, 249, 0.12);
   --rule-strong: rgba(241, 245, 249, 0.24);
 }
@@ -276,6 +280,175 @@ button {
 }
 
 /* ==========================================================================
+   Market Volume Ticker Bar (NYSE / ASX)
+   ========================================================================== */
+
+.ticker-bar {
+  background-color: color-mix(in srgb, var(--surface) 72%, var(--bg));
+  border-bottom: 1px solid var(--rule);
+}
+
+.ticker-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 2.65rem;
+}
+
+.ticker-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.ticker-toggle__btn {
+  border: 0;
+  background: transparent;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ticker-toggle__btn:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+}
+
+.ticker-toggle__btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.ticker-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 1.25rem,
+    #000 calc(100% - 1.25rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 1.25rem,
+    #000 calc(100% - 1.25rem),
+    transparent 100%
+  );
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+@keyframes tickerScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track.is-running {
+  animation: tickerScroll var(--ticker-duration, 70s) linear infinite;
+  will-change: transform;
+}
+
+.ticker-viewport:hover .ticker-track.is-running,
+.ticker-viewport:focus-within .ticker-track.is-running {
+  animation-play-state: paused;
+}
+
+.ticker-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-inline: 0.95rem;
+  border-right: 1px solid var(--rule);
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ticker-item__symbol {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.ticker-item__price {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.ticker-item__change {
+  font-weight: 600;
+}
+
+.ticker-item__change.is-up {
+  color: var(--gain);
+}
+
+.ticker-item__change.is-down {
+  color: var(--loss);
+}
+
+.ticker-item__change.is-flat {
+  color: var(--ink-muted);
+}
+
+.ticker-item__vol {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  opacity: 0.78;
+}
+
+.ticker-status {
+  padding-inline: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .ticker-bar__inner {
+    gap: 0.6rem;
+    min-height: 2.5rem;
+  }
+
+  .ticker-item {
+    padding-inline: 0.75rem;
+    gap: 0.35rem;
+    font-size: 0.78125rem;
+  }
+}
+
+/* ==========================================================================
    Main Asymmetric Two-Pane Layout
    ========================================================================== */
 
@@ -448,6 +621,25 @@ button {
 
   .weather-chip {
     transition: none;
+  }
+
+  .ticker-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+
+  .ticker-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ticker-track.is-running {
+    animation: none;
+  }
+
+  .ticker-list[aria-hidden="true"] {
+    display: none;
   }
 }
 

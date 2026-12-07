@@ -165,8 +165,169 @@ async function setupHeaderWeather() {
   }
 }
 
+function formatStockPrice(price, currency) {
+  const prefix = currency === "AUD" ? "A$" : "$";
+  const decimals = price < 1 ? 3 : 2;
+  return `${prefix}${price.toFixed(decimals)}`;
+}
+
+function formatCompactVolume(volume) {
+  if (volume >= 1_000_000_000) return `${(volume / 1_000_000_000).toFixed(2)}B`;
+  if (volume >= 1_000_000) return `${(volume / 1_000_000).toFixed(1)}M`;
+  if (volume >= 1_000) return `${(volume / 1_000).toFixed(0)}K`;
+  return String(volume);
+}
+
+function createTickerList(stocks, defaultCurrency, isClone) {
+  const list = document.createElement("ul");
+  list.className = "ticker-list";
+  if (isClone) {
+    list.setAttribute("aria-hidden", "true");
+  }
+
+  for (const stock of stocks) {
+    const item = document.createElement("li");
+    item.className = "ticker-item";
+
+    const currency = stock.currency || defaultCurrency;
+    const priceText = formatStockPrice(stock.price, currency);
+    const pct = typeof stock.changePercent === "number" ? stock.changePercent : 0;
+    const changeSign = pct > 0 ? "+" : "";
+    const changeText = `${changeSign}${pct.toFixed(2)}%`;
+    const volText = formatCompactVolume(stock.volume);
+    const fullVol = stock.volume.toLocaleString("en-US");
+
+    item.title = `${stock.name} — ${priceText} (${changeText}) · Vol ${fullVol}`;
+
+    const symbolEl = document.createElement("span");
+    symbolEl.className = "ticker-item__symbol";
+    symbolEl.textContent = stock.symbol;
+
+    const priceEl = document.createElement("span");
+    priceEl.className = "ticker-item__price";
+    priceEl.textContent = priceText;
+
+    const changeEl = document.createElement("span");
+    changeEl.className = `ticker-item__change ${
+      pct > 0 ? "is-up" : pct < 0 ? "is-down" : "is-flat"
+    }`;
+    changeEl.textContent = changeText;
+
+    const volEl = document.createElement("span");
+    volEl.className = "ticker-item__vol";
+    volEl.textContent = volText;
+
+    item.append(symbolEl, priceEl, changeEl, volEl);
+    list.appendChild(item);
+  }
+
+  return list;
+}
+
+function setupStockTicker() {
+  const track = document.getElementById("ticker-track");
+  const buttons = Array.from(document.querySelectorAll(".ticker-toggle__btn"));
+  if (!track || !buttons.length) return;
+
+  const CACHE_TTL_MS = 180_000;
+  const cache = new Map();
+  let activeExchange = "nyse";
+  let requestCounter = 0;
+
+  function syncButtons(exchange) {
+    for (const btn of buttons) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.exchange === exchange));
+    }
+  }
+
+  function renderStatus(message) {
+    track.classList.remove("is-running");
+    track.replaceChildren();
+    const statusEl = document.createElement("span");
+    statusEl.className = "ticker-status";
+    statusEl.textContent = message;
+    track.appendChild(statusEl);
+  }
+
+  function renderStocks(data) {
+    const stocks = Array.isArray(data?.stocks) ? data.stocks : [];
+    if (!stocks.length) {
+      renderStatus("Market data unavailable");
+      return;
+    }
+
+    const currency = data.currency || (activeExchange === "asx" ? "AUD" : "USD");
+    const primaryList = createTickerList(stocks, currency, false);
+    const cloneList = createTickerList(stocks, currency, true);
+
+    track.classList.remove("is-running");
+    track.replaceChildren(primaryList, cloneList);
+    track.style.setProperty("--ticker-duration", `${Math.max(45, stocks.length * 3.5)}s`);
+
+    // Restart animation cleanly from offset 0 when switching exchanges
+    void track.offsetWidth;
+    track.classList.add("is-running");
+  }
+
+  async function loadExchange(exchange, { force = false, silent = false } = {}) {
+    const reqId = ++requestCounter;
+    const label = exchange.toUpperCase();
+    const cached = cache.get(exchange);
+
+    if (!force && cached && Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
+      renderStocks(cached.data);
+      return;
+    }
+
+    if (!silent) {
+      renderStatus(`Loading ${label} top volume…`);
+    }
+
+    try {
+      const response = await fetch(`/api/stocks?exchange=${encodeURIComponent(exchange)}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      cache.set(exchange, { data, fetchedAt: Date.now() });
+
+      if (reqId !== requestCounter || activeExchange !== exchange) return;
+      renderStocks(data);
+    } catch {
+      if (reqId !== requestCounter || activeExchange !== exchange) return;
+      if (cached) {
+        renderStocks(cached.data);
+      } else {
+        renderStatus(`${label} market data temporarily unavailable`);
+      }
+    }
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.exchange;
+      if (!next || next === activeExchange) return;
+      activeExchange = next;
+      syncButtons(next);
+      loadExchange(next);
+    });
+  }
+
+  syncButtons(activeExchange);
+  loadExchange(activeExchange);
+
+  window.setInterval(() => {
+    if (document.hidden) return;
+    loadExchange(activeExchange, { force: true, silent: true });
+  }, CACHE_TTL_MS);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupThemeToggle();
   setupRoleDeck();
   setupHeaderWeather();
+  setupStockTicker();
 });
