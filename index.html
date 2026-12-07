@@ -6,7 +6,7 @@
     <title>MTS — Software Developer</title>
     <meta
       name="description"
-      content="Thilina Fernando (MTS) — software developer, golfer, semi-professional racing driver, and builder of practical web applications and side projects."
+      content="Thilina Fernando (MTS) — software developer, golfer, and semi-professional racing driver."
     />
     <link rel="canonical" href="https://mtsfernando.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -72,7 +72,6 @@
         <div class="topbar__controls">
           <nav class="topbar__nav" aria-label="Primary">
             <a class="topbar__link" href="#work">Projects</a>
-            <a class="topbar__link" href="#off-keyboard">Notes</a>
             <a
               class="topbar__link"
               href="https://github.com/mtsfernando"
@@ -81,6 +80,16 @@
               >GitHub</a
             >
           </nav>
+          <span
+            id="header-weather"
+            class="weather-chip"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <span id="weather-icon" class="weather-chip__icon" aria-hidden="true"></span>
+            <span id="weather-temp" class="weather-chip__temp"></span>
+          </span>
           <button
             id="theme-toggle"
             class="theme-button"
@@ -105,7 +114,7 @@
             solutions.
           </p>
 
-          <section class="role-deck" aria-label="Roles and hats worn">
+          <section class="role-deck" aria-label="Roles">
             <div class="role-deck__tabs" role="tablist" aria-label="Select a role">
               <button
                 class="role-tab"
@@ -161,10 +170,6 @@
               aria-live="polite"
             >
               <p id="role-headline" class="role-deck__headline">I am a software dev.</p>
-              <p id="role-detail" class="role-deck__detail">
-                Shipping dependable web apps, automation bots, and tidy codebases that stay fast
-                without babysitting.
-              </p>
             </div>
           </section>
 
@@ -174,9 +179,8 @@
               href="https://github.com/mtsfernando"
               target="_blank"
               rel="noopener noreferrer"
-              >View GitHub profile</a
+              >GitHub</a
             >
-            <a class="link-inline" href="#work">Browse projects</a>
           </div>
         </div>
       </aside>
@@ -185,10 +189,6 @@
         <section id="work" class="section-block" aria-labelledby="work-heading">
           <div class="section-header">
             <h2 id="work-heading" class="section-title">Selected projects</h2>
-            <p class="section-subtitle">
-              Public repositories spanning golf automation, friends-first tools, and quantitative
-              valuation experiments.
-            </p>
           </div>
 
           <ul class="project-list">
@@ -204,10 +204,8 @@
                   <span class="project-row__tag">WhatsApp automation</span>
                 </div>
                 <p class="project-row__desc">
-                  WhatsApp golf bot built for managing group tee times and posting live round score
-                  updates directly in chat.
+                  WhatsApp bot for group tee times and live round scores.
                 </p>
-                <span class="project-row__cta">Open repository</span>
               </a>
             </li>
 
@@ -223,10 +221,8 @@
                   <span class="project-row__tag">Python</span>
                 </div>
                 <p class="project-row__desc">
-                  Companion golf web application created for friends to track rounds, rivalries, and
-                  weekend outings.
+                  Golf web app for tracking rounds and weekend rivalries.
                 </p>
-                <span class="project-row__cta">Open repository</span>
               </a>
             </li>
 
@@ -239,13 +235,11 @@
               >
                 <div class="project-row__head">
                   <h3 class="project-row__name">horseless_trader</h3>
-                  <span class="project-row__tag">Python and ML</span>
+                  <span class="project-row__tag">Python &amp; ML</span>
                 </div>
                 <p class="project-row__desc">
-                  Sequence-modeling experiments using LSTM neural networks for time-series stock
-                  price forecasting.
+                  LSTM neural network experiments for stock price forecasting.
                 </p>
-                <span class="project-row__cta">Open repository</span>
               </a>
             </li>
 
@@ -261,46 +255,11 @@
                   <span class="project-row__tag">Python</span>
                 </div>
                 <p class="project-row__desc">
-                  Automated intrinsic valuation tool implementing classical value-investing
-                  calculations without manual spreadsheets.
+                  Automated intrinsic valuation calculator for value investing.
                 </p>
-                <span class="project-row__cta">Open repository</span>
               </a>
             </li>
           </ul>
-        </section>
-
-        <section id="off-keyboard" class="section-block" aria-labelledby="notes-heading">
-          <div class="section-header">
-            <h2 id="notes-heading" class="section-title">Off the keyboard</h2>
-            <p class="section-subtitle">
-              A short index of everything that feeds into the side projects.
-            </p>
-          </div>
-
-          <dl class="notes-list">
-            <div class="notes-list__row">
-              <dt class="notes-list__term">Golf</dt>
-              <dd class="notes-list__value">
-                Chasing consistent ball-striking, booking weekend tee times, and building small
-                tools to keep the group honest on the scorecard.
-              </dd>
-            </div>
-            <div class="notes-list__row">
-              <dt class="notes-list__term">Motorsport</dt>
-              <dd class="notes-list__value">
-                Semi-professional racing driver energy: late braking, clean lines, and obsessing
-                over tenths of a second.
-              </dd>
-            </div>
-            <div class="notes-list__row">
-              <dt class="notes-list__term">Craft</dt>
-              <dd class="notes-list__value">
-                Minimalist interfaces, sensible infrastructure, and software that solves an actual
-                annoyance in as few moving parts as possible.
-              </dd>
-            </div>
-          </dl>
         </section>
 
         <footer class="footer">

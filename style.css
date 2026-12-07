@@ -124,7 +124,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   min-height: 4.5rem;
 }
 
@@ -139,6 +139,7 @@ button {
   letter-spacing: -0.03em;
   text-decoration: none;
   color: var(--ink);
+  flex-shrink: 0;
 }
 
 .wordmark__mark {
@@ -151,13 +152,13 @@ button {
 .topbar__controls {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2.2vw, 1.75rem);
+  gap: clamp(0.65rem, 2vw, 1.5rem);
 }
 
 .topbar__nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.85rem, 2vw, 1.5rem);
+  gap: clamp(0.75rem, 2vw, 1.4rem);
 }
 
 .topbar__link {
@@ -175,6 +176,48 @@ button {
   color: var(--ink);
 }
 
+/* Minimalist Header Weather Readout */
+.weather-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline-start: clamp(0.65rem, 1.6vw, 1.15rem);
+  border-left: 1px solid var(--rule);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 220ms ease, color 150ms ease;
+}
+
+.weather-chip[hidden] {
+  display: none;
+}
+
+.weather-chip.is-ready {
+  opacity: 1;
+}
+
+.weather-chip__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.weather-chip__icon svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.weather-chip__temp {
+  letter-spacing: -0.01em;
+}
+
 .theme-button {
   display: inline-flex;
   align-items: center;
@@ -188,6 +231,7 @@ button {
   font-weight: 500;
   color: var(--ink);
   cursor: pointer;
+  flex-shrink: 0;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
@@ -203,8 +247,31 @@ button {
 }
 
 @media (max-width: 30rem) {
-  .topbar__nav a[href="#off-keyboard"] {
+  .topbar__controls {
+    gap: 0.65rem;
+  }
+
+  .topbar__nav {
+    gap: 0.65rem;
+  }
+
+  .topbar__link[href="#work"] {
     display: none;
+  }
+
+  .topbar__link {
+    font-size: 0.875rem;
+  }
+
+  .weather-chip {
+    padding-inline-start: 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .theme-button {
+    padding: 0.4rem 0.75rem;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
   }
 }
 
@@ -215,7 +282,7 @@ button {
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(3.75rem, 7vw, 5.5rem);
+  gap: clamp(3.25rem, 6vw, 5rem);
   padding-block: clamp(2.5rem, 6vw, 4.75rem) clamp(3.5rem, 7vw, 5.5rem);
 }
 
@@ -266,7 +333,7 @@ button {
   background-color: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 1.2rem;
 }
 
 .role-deck__tabs {
@@ -311,8 +378,8 @@ button {
 }
 
 .role-deck__panel {
-  margin-top: 1.15rem;
-  padding-top: 1.1rem;
+  margin-top: 1rem;
+  padding-top: 0.95rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -324,14 +391,6 @@ button {
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--ink);
-}
-
-.role-deck__detail {
-  margin: 0.45rem 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--ink-muted);
-  max-width: 44ch;
 }
 
 .identity-rail__actions {
@@ -362,23 +421,6 @@ button {
   opacity: 0.88;
 }
 
-.link-inline {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 150ms ease;
-}
-
-.link-inline:hover {
-  text-decoration-color: var(--accent);
-}
-
 /* Single Orchestrated Page-Load Settle */
 @keyframes railSettle {
   from {
@@ -403,15 +445,19 @@ button {
   .identity-rail__sticky {
     animation: none;
   }
+
+  .weather-chip {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
-   Right Content Column — Projects & Off-the-Keyboard Notes
+   Right Content Column — Projects
    ========================================================================== */
 
 .content-column {
   display: grid;
-  gap: clamp(3.25rem, 6vw, 4.75rem);
+  gap: clamp(2.75rem, 5vw, 4rem);
 }
 
 .section-block {
@@ -419,7 +465,7 @@ button {
 }
 
 .section-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .section-title {
@@ -432,14 +478,7 @@ button {
   color: var(--ink);
 }
 
-.section-subtitle {
-  margin: 0.6rem 0 0;
-  max-width: 54ch;
-  font-size: 0.96875rem;
-  color: var(--ink-muted);
-}
-
-/* Editorial Project Index (No Card Clutter) */
+/* Editorial Project Index */
 .project-list {
   list-style: none;
   margin: 0;
@@ -453,7 +492,7 @@ button {
 
 .project-row__link {
   display: block;
-  padding-block: 1.5rem;
+  padding-block: 1.3rem;
   padding-inline: 0.75rem;
   margin-inline: -0.75rem;
   border-radius: var(--radius-sm);
@@ -476,7 +515,7 @@ button {
 .project-row__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -494,55 +533,11 @@ button {
 }
 
 .project-row__desc {
-  margin: 0.55rem 0 0;
-  max-width: 58ch;
-  font-size: 0.96875rem;
-  line-height: 1.62;
-  color: var(--ink-muted);
-}
-
-.project-row__cta {
-  display: inline-block;
-  margin-top: 0.85rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-/* Off the Keyboard Notes */
-.notes-list {
-  margin: 0;
-  border-top: 1px solid var(--rule-strong);
-}
-
-.notes-list__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.4rem 2rem;
-  padding-block: 1.35rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.notes-list__term {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.notes-list__value {
-  margin: 0;
-  font-size: 0.96875rem;
-  line-height: 1.64;
-  color: var(--ink-muted);
+  margin: 0.45rem 0 0;
   max-width: 54ch;
-}
-
-@media (min-width: 36rem) {
-  .notes-list__row {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    align-items: baseline;
-  }
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
